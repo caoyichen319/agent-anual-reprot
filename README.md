@@ -22,6 +22,8 @@
         └── og.jpg
 ```
 
+手机上看：`single.html` 可以直接在浏览器里打开（例如用 htmlpreview：`https://htmlpreview.github.io/?https://github.com/caoyichen319/agent-anual-reprot/blob/main/netease-a/single.html`）。注意 iPhone「文件」或微信的 HTML 预览会禁用脚本，动画和翻页不会生效（内容仍可读）。
+
 新增版本：在根目录建 `<slug>/`（例如 `netease-b/`、`spotify/`），放好 `index.html`、`single.html`、`assets/`，再到根 `index.html` 的卡片列表加一条。
 
 ## 本地编辑（仅本地可见）
