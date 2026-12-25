@@ -772,7 +772,7 @@ body.editing .rv{opacity:1!important;transform:none!important;transition:none!im
     chrome.classList.toggle('light', light);
     document.body.classList.toggle('light-active', light);
     s.querySelectorAll('[data-count]').forEach(countUp);
-    if (history.replaceState) history.replaceState(null, '', '#' + s.id);
+    try { if (history.replaceState) history.replaceState(null, '', '#' + s.id); } catch (err) {}
   }
 
   if ('IntersectionObserver' in window) {
