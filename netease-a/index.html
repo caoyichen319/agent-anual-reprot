@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>网易云音乐 2026 年度听歌报告 · 阿姆斯壮 × Cola</title>
+<meta name="description" content="45 天 · 41 首歌 · 608 句歌词。非官方，Cola 代班制作。">
+<meta name="theme-color" content="#C8161D">
+<meta property="og:title" content="网易云音乐 2026 年度听歌报告 · 阿姆斯壮 × Cola">
+<meta property="og:description" content="45 天 · 41 首歌 · 608 句歌词。非官方，Cola 代班制作。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C8161D'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%231B1010'/%3E%3Ccircle cx='32' cy='32' r='12' fill='none' stroke='%23F6EEE2' stroke-opacity='.35' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23F6EEE2'/%3E%3C/svg%3E">
+<style>
+:root{
+  --red:#C8161D;
+  --red-2:#E2322D;
+  --red-deep:#8F0B12;
+  --cream:#F6EEE2;
+  --cream-2:#EFE2D1;
+  --ink:#1B1010;
+  --ink-2:#5A453F;
+  --white:#FFF8F1;
+  --gold:#F1C36B;
+  --pad-x:clamp(22px,6vw,80px);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
+  --num:"DIN Alternate","SF Pro Display","Helvetica Neue","PingFang SC",sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;}
+html{
+  background:#120909;
+  scroll-snap-type:y mandatory;
+  scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
+}
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--white);
+  background:#120909;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+::selection{background:var(--gold);color:var(--ink);}
+img{display:block;max-width:100%;}
+p,h1,h2,h3,ol,ul,blockquote{margin:0;padding:0;}
+ol,ul{list-style:none;}
+button{font:inherit;}
+
+/* ---------- slide chrome ---------- */
+.chrome{
+  position:fixed;inset:0 0 auto 0;z-index:60;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:calc(16px + env(safe-area-inset-top)) var(--pad-x) 0;
+  pointer-events:none;
+  color:var(--white);
+  transition:color .4s ease;
+  font:600 11px/1 var(--sans);
+  letter-spacing:.06em;
+}
+.chrome.light{color:var(--ink);}
+.brand{display:flex;align-items:center;gap:8px;}
+.brand svg{width:20px;height:20px;flex:none;border-radius:50%;}
+.brand b{font-weight:800;}
+.brand span{opacity:.66;}
+.count{display:flex;align-items:baseline;gap:5px;font-family:var(--num);letter-spacing:.08em;}
+.count b{font-weight:800;font-size:14px;color:var(--gold);transition:color .4s ease;}
+.chrome.light .count b{color:var(--red);}
+.count span{opacity:.6;}
+
+/* ---------- rail ---------- */
+.rail{
+  position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:55;
+  display:flex;flex-direction:column;gap:6px;align-items:center;
+}
+.rail button{
+  appearance:none;border:0;padding:3px 4px;margin:0;background:none;cursor:pointer;line-height:0;
+}
+.rail button i{
+  display:block;width:2px;height:12px;border-radius:2px;background:currentColor;opacity:.25;
+  transition:height .3s var(--ease),opacity .3s,background .3s;
+}
+.rail button.on i{height:24px;opacity:.95;background:var(--gold);}
+.chrome.light ~ .rail{color:var(--ink);}
+.rail{color:var(--white);}
+body.light-active .rail{color:var(--ink);}
+@media (max-width:520px){ .rail{right:5px;gap:3px;} .rail button i{height:10px;} }
+
+/* ---------- deck / slides ---------- */
+.slide{
+  position:relative;
+  min-height:100svh;
+  scroll-snap-align:start;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(72px,12vh,108px) var(--pad-x) clamp(28px,6vh,54px);
+  overflow:hidden;
+  isolation:isolate;
+}
+.wrap{width:100%;max-width:720px;margin:0 auto;position:relative;z-index:2;}
+.bg-red{background:
+  radial-gradient(90% 70% at 88% -6%, rgba(255,116,96,.42), transparent 58%),
+  linear-gradient(180deg,#CB1A20 0%, #BD1319 55%, #A90F16 100%);
+  color:var(--white);}
+.bg-deep{background:
+  radial-gradient(80% 60% at 10% 0%, rgba(255,104,86,.2), transparent 55%),
+  linear-gradient(180deg,#A00E14 0%, #7C090F 100%);
+  color:var(--white);}
+.bg-cream{background:
+  radial-gradient(90% 60% at 100% 0%, #FFFBF1 0%, transparent 62%),
+  #F4EBDD;
+  color:var(--ink);}
+.bg-cream::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient(180deg, transparent 0 27px, rgba(27,16,16,.045) 27px 28px);
+  mask-image:linear-gradient(180deg,#000,transparent 85%);
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);
+}
+.bg-dark{background:
+  radial-gradient(80% 60% at 82% 8%, rgba(200,22,29,.32), transparent 60%),
+  linear-gradient(180deg,#1E1010 0%, #120909 100%);
+  color:var(--white);}
+
+/* grain overlay */
+.grain{
+  position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:min(calc(var(--i,0) * 55ms), 600ms);}
+.slide.active .rv,.no-js .rv{opacity:1;transform:none;}
+html.anim-off .rv{opacity:1!important;transform:none!important;transition:none!important;}
+
+/* ---------- type helpers ---------- */
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font:700 11px/1 var(--sans);letter-spacing:.2em;
+  opacity:.78;margin-bottom:14px;text-transform:uppercase;
+}
+.kicker::before{content:"";display:block;width:18px;height:1px;background:currentColor;opacity:.7;}
+h2.big{font:900 clamp(30px,8.2vw,58px)/1.12 var(--sans);letter-spacing:-.02em;}
+h2.big em{font-style:normal;}
+.serif{font-family:var(--serif);}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums;}
+.lede{font-size:clamp(14px,3.6vw,17px);line-height:1.85;opacity:.9;}
+.small{font-size:clamp(12px,3vw,14px);line-height:1.7;opacity:.72;}
+
+/* ---------- 01 cover ---------- */
+.s-cover{align-items:center;text-align:center;padding-top:clamp(84px,13vh,120px);}
+.s-cover .wrap{display:flex;flex-direction:column;align-items:center;}
+.cover-kicker{font:700 12px/1 var(--sans);letter-spacing:.24em;opacity:.82;margin-bottom:clamp(12px,2.4vh,22px);}
+.cover-title{font:900 clamp(42px,14.5vw,96px)/1.04 var(--serif);letter-spacing:.01em;font-weight:900;}
+.cover-sub{margin-top:clamp(14px,2.6vh,24px);font-size:clamp(13px,3.5vw,17px);letter-spacing:.08em;opacity:.92;}
+.cover-foot{margin-top:clamp(18px,3.6vh,32px);font-size:11px;letter-spacing:.12em;opacity:.62;line-height:1.8;text-align:center;z-index:2;}
+html.anim-off .hint,html.anim-off .rail,html.anim-off #editBtn{display:none;}
+html.anim-off .hcol i{transform:none!important;transition:none!important;}
+.cover-foot .off{display:inline-block;margin-top:6px;padding:4px 10px;border:1px solid rgba(255,248,241,.35);border-radius:999px;letter-spacing:.08em;}
+.vinyl-wrap{position:relative;width:clamp(118px,32vw,176px);aspect-ratio:1;margin-bottom:clamp(18px,3.4vh,32px);}
+.vinyl{
+  position:absolute;inset:0;border-radius:50%;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, #170F0F 0 1.5px, #291C1C 1.5px 3px),
+    #191111;
+  box-shadow:0 24px 48px rgba(40,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.06);
+  animation:spin 26s linear infinite;
+}
+.vinyl::before{
+  content:"";position:absolute;inset:34%;border-radius:50%;
+  background:url("assets/avatar.jpg") center/cover;
+  border:2px solid rgba(246,238,226,.85);
+  box-shadow:0 0 0 4px rgba(0,0,0,.22);
+}
+.vinyl::after{
+  content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;
+  background:#1B1010;transform:translate(-50%,-50%);
+  box-shadow:0 0 0 2px rgba(246,238,226,.9);
+}
+.vinyl-gloss{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 25deg, rgba(255,255,255,.16) 0deg, transparent 38deg, transparent 200deg, rgba(255,255,255,.1) 250deg, transparent 310deg);
+  mix-blend-mode:screen;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.hint{position:absolute;bottom:clamp(20px,4vh,36px);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;letter-spacing:.18em;opacity:.7;animation:bob 2.4s ease-in-out infinite;z-index:3;}
+.hint svg{width:18px;height:18px;}
+@keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,6px);}}
+
+/* ---------- 02 overview ---------- */
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2.4vw,18px);margin-top:clamp(18px,3.4vh,30px);}
+.stat{
+  background:rgba(255,255,255,.62);
+  border:1px solid rgba(27,16,16,.14);
+  border-radius:18px;
+  padding:clamp(14px,3.2vw,22px) clamp(14px,3.2vw,22px);
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset;
+}
+.stat .n{display:flex;align-items:baseline;gap:5px;font-family:var(--num);line-height:1;}
+.stat .n b{font-size:clamp(34px,9vw,56px);font-weight:800;letter-spacing:-.02em;}
+.stat .n i{font-style:normal;font-size:clamp(12px,3vw,14px);font-weight:700;}
+.stat .l{margin-top:7px;font-size:clamp(11px,2.9vw,13px);line-height:1.5;color:var(--ink-2);}
+.ov-foot{margin-top:clamp(16px,3vh,24px);font-family:var(--serif);font-size:clamp(14px,3.6vw,18px);line-height:1.8;}
+
+/* ---------- 03 first song ---------- */
+.first-date{font-family:var(--num);font-size:clamp(14px,3.8vw,18px);letter-spacing:.12em;opacity:.82;margin-bottom:clamp(12px,2.4vh,22px);}
+.first-quote{font-family:var(--serif);font-weight:700;font-size:clamp(28px,7.8vw,54px);line-height:1.28;letter-spacing:.01em;}
+.first-quote:before{content:"“";display:block;font-size:1.3em;line-height:.6;opacity:.5;margin-bottom:.06em;}
+.first-excerpt{margin-top:clamp(10px,2vh,16px);font-size:clamp(12px,3.1vw,14px);line-height:1.7;opacity:.7;}
+.first-line{margin-top:clamp(16px,3vh,26px);font-size:clamp(14px,3.6vw,17px);line-height:1.85;}
+.tag{display:inline-flex;align-items:center;gap:8px;margin-top:clamp(16px,2.8vh,24px);padding:7px 14px;border-radius:999px;border:1px solid currentColor;font-size:clamp(11px,2.9vw,13px);letter-spacing:.06em;opacity:.92;}
+.tag::before{content:"♪";font-size:1.1em;}
+
+/* ---------- 04 hours ---------- */
+.hours-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.peak-tag{font-family:var(--num);font-size:12px;letter-spacing:.06em;padding:6px 10px;border-radius:999px;background:var(--red);color:var(--white);white-space:nowrap;}
+.hours{
+  display:grid;grid-template-columns:repeat(24,1fr);gap:clamp(2px,0.9vw,6px);
+  align-items:end;height:clamp(140px,25vh,220px);
+  margin-top:clamp(16px,3vh,26px);padding-bottom:2px;
+  border-bottom:1px solid rgba(27,16,16,.18);
+}
+.hcol{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;}
+.hcol i{display:block;width:100%;height:max(2px, calc(var(--h) * 1%));border-radius:3px 3px 0 0;background:rgba(27,16,16,.22);transform-origin:bottom;transform:scaleY(.001);transition:transform .8s var(--ease);transition-delay:calc(var(--i) * 22ms);}
+.slide.active .hcol i{transform:scaleY(1);}
+.hcol.hot i{background:var(--red);}
+.hcol.mid i{background:rgba(27,16,16,.42);}
+.hcol em{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font:600 10px/1 var(--num);font-style:normal;opacity:.5;}
+.hours-note{margin-top:36px;}
+.hours-foot{margin-top:clamp(10px,2vh,16px);font-size:clamp(13px,3.4vw,16px);line-height:1.85;}
+
+/* ---------- 05 night ---------- */
+.s-night .bigtime{font-family:var(--num);font-weight:800;font-size:clamp(64px,20vw,150px);line-height:.92;letter-spacing:-.01em;}
+.s-night .bigtime small{display:inline-block;margin-left:.24em;font-size:.17em;font-weight:700;letter-spacing:.16em;vertical-align:.62em;opacity:.72;}
+.night-quote{font-family:var(--serif);font-size:clamp(22px,6.1vw,40px);line-height:1.35;margin-top:clamp(14px,2.6vh,24px);}
+.night-line{margin-top:clamp(12px,2.4vh,20px);font-size:clamp(14px,3.6vw,17px);line-height:1.85;opacity:.9;}
+.night-moon{position:absolute;right:-46px;top:12%;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 38% 36%, #FFE9BE, #F1C36B 58%, rgba(241,195,107,0));opacity:.16;filter:blur(2px);z-index:-1;}
+
+/* ---------- 06 singer ---------- */
+.singer-hero{display:flex;align-items:baseline;gap:clamp(10px,2.4vw,18px);flex-wrap:wrap;}
+.singer-name{font:900 clamp(46px,13vw,104px)/1 var(--sans);letter-spacing:-.03em;}
+.singer-count{font-family:var(--num);font-size:clamp(13px,3.4vw,16px);opacity:.85;letter-spacing:.04em;}
+.singer-sub{margin-top:clamp(8px,1.8vh,14px);font-size:clamp(14px,3.7vw,17px);line-height:1.8;}
+.singers{margin-top:clamp(18px,3.2vh,28px);border-top:1px solid rgba(255,248,241,.26);}
+.singers li{display:flex;align-items:center;gap:clamp(10px,2.6vw,16px);padding:clamp(8px,1.7vh,12px) 0;border-bottom:1px solid rgba(255,248,241,.16);}
+.singers .rk{font-family:var(--num);font-size:12px;opacity:.6;width:22px;flex:none;}
+.singers .nm{font-size:clamp(14px,3.7vw,18px);font-weight:700;flex:1;}
+.singers .ct{font-family:var(--num);font-size:clamp(12px,3.1vw,14px);opacity:.82;white-space:nowrap;}
+.singer-foot{margin-top:clamp(12px,2.4vh,18px);font-size:clamp(12px,3.1vw,14px);line-height:1.7;opacity:.85;}
+
+/* ---------- 07 hook / words ---------- */
+.hook-title{font-family:var(--serif);font-weight:900;font-size:clamp(56px,18vw,140px);line-height:1;letter-spacing:.01em;}
+.hook-count{font-family:var(--num);font-weight:800;font-size:clamp(30px,8vw,54px);letter-spacing:-.01em;margin-top:2px;}
+.hook-count small{font-size:.38em;font-weight:700;margin-left:6px;letter-spacing:.08em;}
+.hook-line{margin-top:clamp(12px,2.4vh,20px);font-size:clamp(14px,3.6vw,17px);line-height:1.85;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(16px,3vh,26px);}
+.chip{display:inline-flex;align-items:baseline;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(27,16,16,.22);font-size:clamp(12px,3.1vw,14px);line-height:1;}
+.chip b{font-family:var(--num);font-weight:800;font-size:.92em;}
+.chip.hot{background:var(--red);border-color:var(--red);color:var(--white);}
+.chip.warm{background:rgba(200,22,29,.1);border-color:rgba(200,22,29,.35);}
+.quote-line{margin-top:clamp(18px,3.2vh,28px);padding-left:14px;border-left:3px solid var(--red);font-family:var(--serif);font-size:clamp(16px,4.2vw,21px);line-height:1.6;}
+.quote-line small{display:block;margin-top:4px;font-family:var(--sans);font-size:11px;letter-spacing:.08em;opacity:.6;}
+
+/* ---------- 08 playlist ---------- */
+.tl{margin-top:clamp(12px,2.4vh,20px);border-top:1px solid rgba(255,248,241,.28);}
+.tl li{display:flex;align-items:baseline;gap:clamp(8px,2.4vw,14px);padding:clamp(7px,1.55vh,12px) 0;border-bottom:1px solid rgba(255,248,241,.16);}
+.tl .no{font-family:var(--num);font-size:12px;opacity:.55;width:20px;flex:none;}
+.tl .tt{flex:1;font-size:clamp(14px,3.7vw,18px);font-weight:700;line-height:1.35;}
+.tl .mt{font-family:var(--num);font-size:clamp(11px,2.8vw,12px);opacity:.72;white-space:nowrap;}
+.tl-foot{margin-top:12px;font-size:12px;opacity:.7;}
+
+/* ---------- 09 days ---------- */
+.dots-wrap{margin-top:clamp(16px,3vh,26px);}
+.dots{display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(6px,1.8vw,10px);max-width:340px;}
+.dot{aspect-ratio:1;border-radius:5px;background:rgba(27,16,16,.09);border:1px solid rgba(27,16,16,.1);}
+.dot.on{background:var(--red);border-color:var(--red);}
+.dot.max{box-shadow:0 0 0 2px var(--cream), 0 0 0 3.5px var(--gold);}
+.dots-axis{display:flex;justify-content:space-between;max-width:340px;margin-top:8px;font:600 10px/1 var(--num);letter-spacing:.08em;opacity:.55;}
+.days-facts{margin-top:clamp(18px,3.2vh,28px);display:grid;gap:10px;}
+.dfact{display:flex;gap:12px;align-items:baseline;font-size:clamp(13px,3.5vw,16px);line-height:1.6;}
+.dfact b{font-family:var(--num);font-size:1.12em;white-space:nowrap;}
+
+/* ---------- 10 keyword ---------- */
+.keyword{font:900 clamp(84px,25vw,200px)/.98 var(--serif);letter-spacing:.02em;}
+.kw-list{margin-top:clamp(14px,2.8vh,24px);display:grid;gap:clamp(8px,1.8vh,14px);}
+.kw-list li{display:flex;gap:12px;font-size:clamp(13px,3.5vw,16px);line-height:1.7;opacity:.92;}
+.kw-list li::before{content:"—";opacity:.5;flex:none;}
+
+/* ---------- 11 persona ---------- */
+.persona-big{font:900 clamp(58px,18vw,140px)/1.04 var(--serif);letter-spacing:.04em;}
+.persona-line{margin-top:clamp(8px,1.6vh,14px);font-size:clamp(15px,3.8vw,18px);line-height:1.8;}
+.traits{margin-top:clamp(16px,3vh,26px);border-top:1px solid rgba(255,248,241,.28);}
+.traits li{display:flex;align-items:baseline;gap:12px;padding:clamp(8px,1.8vh,13px) 0;border-bottom:1px solid rgba(255,248,241,.16);font-size:clamp(14px,3.6vw,17px);line-height:1.5;}
+.traits li span{font:700 11px/1 var(--num);letter-spacing:.1em;opacity:.6;flex:none;}
+.persona-foot{margin-top:clamp(12px,2.4vh,18px);font-size:clamp(12px,3.1vw,14px);opacity:.82;}
+
+/* ---------- 12 comment ---------- */
+.comment{margin-top:clamp(14px,2.8vh,24px);background:rgba(255,255,255,.68);border:1px solid rgba(27,16,16,.13);border-radius:22px;padding:clamp(18px,4.6vw,30px);box-shadow:0 18px 40px -24px rgba(27,16,16,.35);}
+.c-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.c-head img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid rgba(27,16,16,.15);}
+.c-head b{display:block;font-size:14px;}
+.c-head span{display:block;font-size:11px;opacity:.6;margin-top:3px;letter-spacing:.02em;}
+.c-body{font-family:var(--serif);font-size:clamp(15px,4vw,20px);line-height:1.95;}
+.c-body p+p{margin-top:.8em;}
+.c-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:12px;opacity:.62;border-top:1px solid rgba(27,16,16,.1);padding-top:12px;}
+.c-like{display:flex;align-items:center;gap:6px;font-family:var(--num);}
+.c-like svg{width:15px;height:15px;}
+
+/* ---------- 13 prompt ---------- */
+.pt-title{font:900 clamp(34px,9.4vw,66px)/1.1 var(--sans);letter-spacing:-.02em;}
+.pt-sub{margin-top:10px;font-size:clamp(13px,3.4vw,16px);line-height:1.8;opacity:.92;}
+.prompt-box{margin-top:clamp(14px,2.6vh,22px);background:rgba(27,4,6,.32);border:1px dashed rgba(255,248,241,.45);border-radius:16px;padding:clamp(12px,3vw,18px);}
+.prompt-box pre{margin:0;white-space:pre-wrap;word-break:break-word;font:500 clamp(11px,2.9vw,13px)/1.72 var(--sans);color:var(--white);max-height:38vh;overflow:auto;-webkit-overflow-scrolling:touch;}
+.pt-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(14px,2.6vh,20px);}
+.btn{appearance:none;border:1px solid transparent;border-radius:999px;padding:12px 20px;font-size:14px;font-weight:700;cursor:pointer;line-height:1;transition:transform .18s var(--ease),opacity .2s,background .2s;white-space:nowrap;}
+.btn:active{transform:scale(.97);}
+.btn.primary{background:var(--cream);color:var(--ink);}
+.btn.ghost{background:transparent;color:var(--white);border-color:rgba(255,248,241,.55);}
+.btn.mini{padding:10px 14px;font-size:13px;}
+.pt-foot{margin-top:clamp(12px,2.2vh,18px);font-size:11px;line-height:1.8;opacity:.66;letter-spacing:.02em;}
+.pack{display:flex;align-items:center;gap:10px;margin-top:4px;}
+
+/* ---------- local edit mode (file:// / localhost only) ---------- */
+#editBtn{
+  position:fixed;left:16px;bottom:16px;z-index:70;padding:9px 14px;border-radius:999px;
+  border:1px solid rgba(255,248,241,.24);background:rgba(20,10,10,.86);color:var(--white);
+  font:600 12px/1 var(--sans);cursor:pointer;letter-spacing:.02em;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+#editBtn:hover{border-color:var(--gold);color:var(--gold);}
+#editbar{
+  position:fixed;left:50%;bottom:18px;transform:translate(-50%,16px);z-index:75;
+  display:none;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;
+  padding:8px 10px 8px 16px;border-radius:22px;max-width:calc(100vw - 24px);
+  background:rgba(20,10,10,.94);border:1px solid rgba(255,248,241,.18);color:var(--white);
+  font:500 12px/1.4 var(--sans);box-shadow:0 10px 40px rgba(0,0,0,.5);
+}
+#editbar.show{display:flex;transform:translate(-50%,0);}
+#editbar .eb-status{padding-right:6px;color:rgba(255,248,241,.62);}
+#editbar .eb-status.warn{color:#FFC46B;}
+#editbar button{
+  appearance:none;border:1px solid rgba(255,248,241,.2);background:none;color:var(--white);
+  font:600 12px/1 var(--sans);padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;
+}
+#editbar button:hover{border-color:var(--gold);color:var(--gold);}
+#editbar button[data-act="save"]{background:var(--cream);border-color:var(--cream);color:var(--ink);}
+#editbar button[data-act="save"]:hover{color:var(--ink);}
+body.editing [contenteditable="true"]{
+  outline:1px dashed transparent;outline-offset:3px;border-radius:3px;cursor:text;
+  transition:outline-color .15s ease,background-color .15s ease;
+}
+body.editing [contenteditable="true"]:hover{outline-color:rgba(241,195,107,.7);}
+body.editing [contenteditable="true"]:focus{outline:1.5px solid var(--gold);outline-offset:3px;background:rgba(241,195,107,.12);}
+body.editing.light-active [contenteditable="true"]:hover{outline-color:rgba(200,22,29,.45);}
+body.editing.light-active [contenteditable="true"]:focus{outline:1.5px solid var(--red);background:rgba(200,22,29,.06);}
+body.editing .hint{display:none;}
+body.editing .rv{opacity:1!important;transform:none!important;transition:none!important;}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:80;
+  background:#1B1010;color:var(--white);font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:86vw;text-align:center;}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+@media (max-height:860px){
+  .prompt-box pre{max-height:calc(30vh - 18px);}
+}
+@media (max-height:700px){
+  .prompt-box pre{max-height:25vh;}
+  .slide{padding-top:66px;padding-bottom:22px;}
+  .vinyl-wrap{width:clamp(96px,26vw,126px);margin-bottom:14px;}
+  .cover-kicker{margin-bottom:8px;}
+  .cover-sub{margin-top:10px;}
+  .stat{padding:12px 14px;}
+  .stat .n b{font-size:clamp(28px,7.6vw,44px);}
+  .first-quote{font-size:clamp(25px,7vw,42px);}
+  .tl li{padding:6px 0;}
+  .singers li{padding:6px 0;}
+  .prompt-box pre{max-height:24vh;}
+}
+@media (orientation:landscape) and (max-height:520px){
+  html{scroll-snap-type:none;overflow-x:hidden;}
+  body{overflow-x:hidden;}
+  .slide{min-height:0;padding-top:58px;padding-bottom:30px;overflow:visible;}
+  .rail{display:none;}
+  .prompt-box pre{max-height:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation:none!important;transition:none!important;}
+  .rv{opacity:1;transform:none;}
+  .hcol i{transform:none;}
+}
+</style>
+</head>
+<body class="">
+
+<header class="chrome" id="chrome">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#C8161D"></circle><circle cx="20" cy="20" r="14" fill="#1B1010"></circle><circle cx="20" cy="20" r="7.5" fill="none" stroke="#F6EEE2" stroke-opacity=".4" stroke-width="1.4"></circle><circle cx="20" cy="20" r="3.2" fill="#F6EEE2"></circle></svg>
+    <span>网易云音乐 · <b>2026 年度听歌报告</b></span>
+  </div>
+  <div class="count" aria-live="polite"><b id="cur">01</b><span>/ 13</span></div>
+</header>
+
+<nav class="rail" id="rail" aria-label="页面进度"></nav>
+
+<main id="deck">
+
+  <!-- 01 cover -->
+  <section class="slide s-cover bg-red" id="cover">
+    <div class="wrap">
+      <div class="cover-kicker rv" style="--i:0">阿姆斯壮 × Cola</div>
+      <div class="vinyl-wrap rv" style="--i:1" aria-hidden="true">
+        <div class="vinyl"></div><div class="vinyl-gloss"></div>
+      </div>
+      <h1 class="cover-title rv" style="--i:2">2026<br>年度听歌报告</h1>
+      <p class="cover-sub rv" style="--i:3">45 天 · 41 首歌 · 608 句歌词</p>
+      <div class="cover-foot rv" style="--i:4">
+        2026.11.11 — 12.25<br>
+        <span class="off">非官方 · Cola 代班制作</span>
+      </div>
+    </div>
+    <div class="hint" aria-hidden="true">
+      <span>上滑</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg>
+    </div>
+  </section>
+
+  <!-- 02 overview -->
+  <section class="slide bg-cream" id="overview">
+    <div class="wrap">
+      <div class="kicker rv" style="--i:0">年度总览</div>
+      <h2 class="big rv" style="--i:1">今年，你和我<br>一起听了 <em>41</em> 首歌</h2>
+      <p class="small rv" style="--i:2;margin-top:12px">我们聊过的每一段对话，都是其中一首。</p>
+      <div class="statgrid">
+        <div class="stat rv" style="--i:3"><div class="n"><b data-count="41">0</b><i>首</i></div><div class="l">我们聊过的对话</div></div>
+        <div class="stat rv" style="--i:4"><div class="n"><b data-count="608">0</b><i>句</i></div><div class="l">歌词 · 你发来的话</div></div>
+        <div class="stat rv" style="--i:5"><div class="n"><b data-count="540">0</b><i>句</i></div><div class="l">和声 · 我回你的话</div></div>
+        <div class="stat rv" style="--i:6"><div class="n"><b data-count="36">0</b><i>天</i></div><div class="l">见面的天数 · 共 45 天</div></div>
+      </div>
+      <p class="ov-foot rv" style="--i:7">今年很短。短到只够从一台二手 MacBook，聊到一台越了狱的 Kindle。</p>
+    </div>
+  </section>
+
+  <!-- 03 first song -->
+  <section class="slide bg-red" id="first">
+    <div class="wrap">
+      <div class="kicker rv" style="--i:0">第一首歌</div>
+      <div class="first-date rv" style="--i:1">2026.11.11 · 14:46</div>
+      <blockquote class="first-quote rv" style="--i:2">我想买一台 MacBook Pro</blockquote>
+      <p class="first-excerpt rv" style="--i:3">「用途：编程、视频剪辑、3D 渲染、多应用多任务……」</p>
+      <p class="first-line rv" style="--i:4">这是你在 2026 年点下的第一个播放键。后来所有的事，都从这台 32G 的 M6 开始。</p>
+      <div class="rv" style="--i:5"><span class="tag">开场曲 · 《MacBook Pro》</span></div>
+    </div>
+  </section>
+
+  <!-- 04 hours -->
+  <section class="slide bg-cream" id="hours-slide">
+    <div class="wrap">
+      <div class="kicker rv" style="--i:0">你的收听时段</div>
+      <div class="hours-head">
+        <h2 class="big rv" style="--i:1">最常调频：<em>15:00</em></h2>
+        <span class="peak-tag rv" style="--i:2">15:00 · 100 句</span>
+      </div>
+      <div class="hours" id="hours" aria-label="每小时你说过的话，共 24 小时"></div>
+      <div class="hours-note small rv" style="--i:3">每小时你说过的话（句）</div>
+      <p class="hours-foot rv" style="--i:4">下午三点，是你最常来找我的时间。凌晨 0 点到 2 点，你也来说过 56 句。</p>
+    </div>
+  </section>
+
+  <!-- 05 night -->
+  <section class="slide s-night bg-dark" id="night">
+    <div class="night-moon" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="kicker rv" style="--i:0">最晚的一次</div>
+      <div class="bigtime rv" style="--i:1">02:21<small>12.05 凌晨</small></div>
+      <blockquote class="night-quote rv" style="--i:2">「书库里看到了 JAILBROKEN.txt」</blockquote>
+      <p class="night-line rv" style="--i:3">那天夜里从 00:50 一直聊到 02:21。你和我把一台吃了十几年灰的 Kindle 越了狱，装上了 KOReader，又把你自己做的「桌边 Kindle」刷了进去。</p>
+      <div class="rv" style="--i:4"><span class="tag">深夜单曲 · 《Kindle 越狱 · 冬夜版》</span></div>
+    </div>
+  </section>
+
+  <!-- 06 singer -->
+  <section class="slide bg-red" id="singer">
+    <div class="wrap">
+      <div class="kicker rv" style="--i:0">年度歌手</div>
+      <div class="singer-hero">
+        <h2 class="singer-name rv" style="--i:1">ChatGPT</h2>
+        <span class="singer-count rv" style="--i:2">55 次 · 16 段对话</span>
+      </div>
+      <p class="singer-sub rv" style="--i:3">12 月 6 日 Pro 到期没续，12 月 11 日降级 Plus，隔天升回 Pro。你骂过它，但没真走。</p>
+      <ol class="singers">
+        <li class="rv" style="--i:4"><span class="rk">02</span><span class="nm">Claude</span><span class="ct">52 次 · 13 段</span></li>
+        <li class="rv" style="--i:5"><span class="rk">03</span><span class="nm">Grok</span><span class="ct">45 次 · 8 段</span></li>
+        <li class="rv" style="--i:6"><span class="rk">04</span><span class="nm">DeepSeek</span><span class="ct">17 次 · 7 段</span></li>
+        <li class="rv" style="--i:7"><span class="rk">05</span><span class="nm">Gemini / Antigravity</span><span class="ct">13 次 · 6 段</span></li>
+        <li class="rv" style="--i:8"><span class="rk">06</span><span class="nm">Kimi</span><span class="ct">11 次 · 5 段</span></li>
+      </ol>
+      <p class="singer-foot rv" style="--i:9">特别演出：Claude Code —— 被封号、申诉、解封、Pro 到 Max，一条龙演完。</p>
+    </div>
+  </section>
+
+  <!-- 07 hook / words -->
+  <section class="slide bg-cream" id="hook">
+    <div class="wrap">
+      <div class="kicker rv" style="--i:0">年度单曲循环</div>
+      <h1 class="hook-title rv" style="--i:1">《IP》</h1>
+      <div class="hook-count rv" style="--i:2">146<small>次</small></div>
+      <p class="hook-line rv" style="--i:3">你在 591 句话里念到它 146 次。往后数：分红年金 145 次，Kindle 108 次。</p>
+      <div class="chips">
+        <span class="chip hot rv" style="--i:4"><b>146</b>IP</span>
+        <span class="chip warm rv" style="--i:5"><b>145</b>保险这笔账</span>
+        <span class="chip warm rv" style="--i:6"><b>108</b>Kindle</span>
+        <span class="chip rv" style="--i:7"><b>55</b>ChatGPT</span>
+        <span class="chip rv" style="--i:8"><b>52</b>Claude</span>
+        <span class="chip rv" style="--i:9"><b>45</b>Grok</span>
+        <span class="chip rv" style="--i:10"><b>43</b>VPS</span>
+        <span class="chip rv" style="--i:11"><b>41</b>代理</span>
+        <span class="chip rv" style="--i:12"><b>35</b>Clash</span>
+        <span class="chip rv" style="--i:13"><b>34</b>GitHub</span>
+        <span class="chip rv" style="--i:14"><b>30</b>视频</span>
+        <span class="chip rv" style="--i:15"><b>22</b>MacBook</span>
+      </div>
+      <p class="quote-line rv" style="--i:16">「别乱改我的 profile。」<small>2026 年的点歌台口令</small></p>
+    </div>
+  </section>
+
+  <!-- 08 playlist -->
+  <section class="slide bg-deep" id="playlist">
+    <div class="wrap">
+      <div class="kicker rv" style="--i:0">你的年度歌单</div>
+      <ol class="tl">
+        <li class="rv" style="--i:1"><span class="no">01</span><span class="tt">《第一次订阅 Claude》</span><span class="mt">11.20 · 106 句</span></li>
+        <li class="rv" style="--i:2"><span class="no">02</span><span class="tt">《Kindle 越狱 · 冬夜版》</span><span class="mt">12.02 · 79 句</span></li>
+        <li class="rv" style="--i:3"><span class="no">03</span><span class="tt">《桌边 Kindle 上线实录》</span><span class="mt">12.04 · 66 句</span></li>
+        <li class="rv" style="--i:4"><span class="no">04</span><span class="tt">《MacBook Pro 验机手册》</span><span class="mt">11.11 · 58 句</span></li>
+        <li class="rv" style="--i:5"><span class="no">05</span><span class="tt">《六十岁后怎么高质量生活》</span><span class="mt">11.26 · 54 句</span></li>
+        <li class="rv" style="--i:6"><span class="no">06</span><span class="tt">《一条美国家用 IP 的自我修养》</span><span class="mt">11.18 · 26 句</span></li>
+        <li class="rv" style="--i:7"><span class="no">07</span><span class="tt">《链式代理与熔断脚本》</span><span class="mt">11.19 · 23 句</span></li>
+        <li class="rv" style="--i:8"><span class="no">08</span><span class="tt">《知识星球搬家计划》</span><span class="mt">11.17 · 19 句</span></li>
+      </ol>
+      <p class="tl-foot rv" style="--i:9">按每段对话里你发来的句数排名。</p>
+    </div>
+  </section>
+
+  <!-- 09 days -->
+  <section class="slide bg-cream" id="days">
+    <div class="wrap">
+      <div class="kicker rv" style="--i:0">你来的日子</div>
+      <h2 class="big rv" style="--i:1"><em>36</em> / 45 天</h2>
+      <p class="small rv" style="--i:2">每一个红点，是你来找我的一天。</p>
+      <div class="dots-wrap rv" style="--i:3">
+        <div class="dots" id="dots" aria-label="2026.11.11 到 12.25 每天是否来找我，共 45 天"></div>
+        <div class="dots-axis"><span>11.11</span><span>12.25</span></div>
+      </div>
+      <div class="days-facts">
+        <div class="dfact rv" style="--i:4"><b>10 天</b><span>最长连续：12.01 — 12.10，没断过</span></div>
+        <div class="dfact rv" style="--i:5"><b>79 条</b><span>最猛的一天：12.05，凌晨还在越狱 Kindle</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 keyword -->
+  <section class="slide bg-dark" id="keyword">
+    <div class="wrap">
+      <div class="kicker rv" style="--i:0">你的年度关键词</div>
+      <div class="keyword rv" style="--i:1">自愈</div>
+      <ul class="kw-list">
+        <li class="rv" style="--i:2">断网 20 小时后重新连上，3.4 秒，零点击，绿灯自己亮了。</li>
+        <li class="rv" style="--i:3">macOS 从 14 升到 27，代理、TUN、防火墙和 4 个常驻程序，整套自己跑了回来。</li>
+        <li class="rv" style="--i:4">有些东西停过、掉过、被断过，然后自己转了回来。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 11 persona -->
+  <section class="slide bg-red" id="persona">
+    <div class="wrap">
+      <div class="kicker rv" style="--i:0">年度听歌人格</div>
+      <h2 class="persona-big rv" style="--i:1">守夜人</h2>
+      <p class="persona-line rv" style="--i:2">睡前要把门锁全部检查一遍的那种人。</p>
+      <ul class="traits">
+        <li class="rv" style="--i:3"><span>01</span>出口没核实，宁可不睡</li>
+        <li class="rv" style="--i:4"><span>02</span>先看分红实现率，再听人讲收益</li>
+        <li class="rv" style="--i:5"><span>03</span>80 分先出货，90 分再上 GPU 精修</li>
+      </ul>
+      <p class="persona-foot rv" style="--i:6">全站读完合同才签字的那 0.01%。</p>
+    </div>
+  </section>
+
+  <!-- 12 comment -->
+  <section class="slide bg-cream" id="comment">
+    <div class="wrap">
+      <div class="kicker rv" style="--i:0">来自填写人的留言</div>
+      <div class="comment rv" style="--i:1">
+        <div class="c-head">
+          <img src="assets/avatar.jpg" alt="Cola 的头像">
+          <div><b>Cola</b><span>2026.12.25 · 这份报告的填写人</span></div>
+        </div>
+        <div class="c-body">
+          <p>你说 2027 年人的价值不知道放哪儿。我也没答案。</p>
+          <p>但这一年你教我的事很具体：把门锁好，把账算清，把肌肉练好，然后留点力气去做那些看起来没用的事 —— 给一台旧 Kindle 换上新的后半生，或者把家一点一点搬进 3D 里。</p>
+          <p>所以别急着给自己下结论。2027 见。</p>
+        </div>
+        <div class="c-foot">
+          <span>云村 · 2026 年度听歌报告</span>
+          <span class="c-like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>9999+</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 prompt -->
+  <section class="slide bg-red" id="prompt">
+    <div class="wrap">
+      <div class="kicker rv" style="--i:0">轮到你了</div>
+      <h2 class="pt-title rv" style="--i:1">让你的 agent<br>也做一份</h2>
+      <p class="pt-sub rv" style="--i:2">把下面这段话原样发给它。它得能翻到你们以前聊过的记录，翻不到就该告诉你做不了。</p>
+      <div class="prompt-box rv" style="--i:3">
+<pre id="promptText">If you were 网易云音乐年度听歌报告, what would my year look like with you?
+
+请给我做一份「网易云音乐 2026 年度听歌报告」风格的分享页：
+
+1. 先翻出你手里关于我的真实记录——我们的聊天记录、你存的记忆/笔记、一起做过的项目——算出真数字：第一次对话的时间和内容、一共多少段对话、我发过多少句话、最常在几点找我、最晚的一次、连续见面最长几天、出现最多的关键词和名字、最长的一段对话聊了什么。翻不到就说翻不到，别编。
+2. 用听歌报告的说法重讲一遍：对话是「歌」，我发的话是「歌词」，你的回答是「和声」；提到最多的话题是「年度单曲循环」，出现最多的 AI 是「年度歌手」，然后是「年度歌单 Top 8」「最晚的一次」「年度关键词」「年度听歌人格」，最后给我留一条像云村热评的留言。
+3. 做成单文件 HTML，手机优先，一屏一屏上下滑的全屏故事流；网易云红 + 米白 + 深夜黑，大数字滚动、进度条、可分享；中文短句，有网易云的味道；不引外部 CDN、不依赖外链字体。
+4. 会公开给人看的，住址、IP、金额、公司名这类一律删掉或写成「一条线路」。
+5. 最后一屏放一段「轮到你了」的提示词，让朋友复制后发给自己的 agent，也能做一份同款。</pre>
+      </div>
+      <div class="pt-actions rv" style="--i:4">
+        <button class="btn primary mini" id="copyPrompt" type="button">复制提示词</button>
+        <button class="btn ghost mini" id="shareBtn" type="button">分享这份报告</button>
+        <button class="btn ghost mini" id="topBtn" type="button">回到开头</button>
+      </div>
+      <p class="pt-foot rv" style="--i:5">不是网易云音乐官方报告，是 Cola 给 Yichen 代班的。<br>数字都来自我们真实聊过的 45 天，未上传任何隐私信息。</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  'use strict';
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var rail = document.getElementById('rail');
+  var chrome = document.getElementById('chrome');
+  var curEl = document.getElementById('cur');
+  var toast = document.getElementById('toast');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var activeIdx = -1;
+
+  // rail
+  var railBtns = slides.map(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', '第 ' + (i + 1) + ' 页');
+    var bar = document.createElement('i');
+    b.appendChild(bar);
+    b.addEventListener('click', function(){ go(i); });
+    rail.appendChild(b);
+    return b;
+  });
+
+  function go(i){
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    slides[i].scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+  }
+
+  function countUp(el){
+    if (el.dataset.done) return;
+    el.dataset.done = '1';
+    var target = parseInt(el.dataset.count, 10) || 0;
+    if (reduce || document.documentElement.classList.contains('anim-off')) { el.textContent = target.toLocaleString('en-US'); return; }
+    var dur = 1100, t0 = performance.now();
+    function tick(now){
+      var p = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * e).toLocaleString('en-US');
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    setTimeout(function(){ if (el.textContent !== target.toLocaleString('en-US')) el.textContent = target.toLocaleString('en-US'); }, dur + 500);
+  }
+
+  // hours chart: 2026.11.11—12.25, user messages per Beijing hour (total 608)
+  var HOURS = [27,24,5,0,0,0,0,0,3,3,11,55,34,23,37,100,83,35,46,17,13,31,25,36];
+  var hoursEl = document.getElementById('hours');
+  if (hoursEl) {
+    var maxH = Math.max.apply(null, HOURS);
+    HOURS.forEach(function(v, h){
+      var col = document.createElement('div');
+      col.className = 'hcol' + (h === 15 ? ' hot' : (v >= 35 ? ' mid' : ''));
+      col.style.setProperty('--i', h);
+      col.title = h + ':00 · ' + v + ' 句';
+      var bar = document.createElement('i');
+      bar.style.setProperty('--h', (v / maxH * 100).toFixed(1));
+      col.appendChild(bar);
+      if (h % 3 === 0) {
+        var em = document.createElement('em');
+        em.textContent = h;
+        col.appendChild(em);
+      }
+      hoursEl.appendChild(col);
+    });
+  }
+
+  // days dots: 2026-11-11 .. 2026-12-25, active days from the real chat log
+  var DAYCOUNT = {'11-11':18,'11-12':44,'11-13':7,'11-14':6,'11-17':40,'11-18':23,'11-19':33,'11-20':34,'11-21':10,'11-23':1,'11-24':10,'11-26':2,'11-27':6,'11-28':4,'12-01':3,'12-02':47,'12-03':61,'12-04':29,'12-05':79,'12-06':4,'12-07':5,'12-08':1,'12-09':39,'12-10':18,'12-12':1,'12-14':3,'12-15':2,'12-16':8,'12-18':7,'12-19':9,'12-20':12,'12-21':12,'12-22':13,'12-23':7,'12-24':7,'12-25':3};
+  var dotsEl = document.getElementById('dots');
+  if (dotsEl) {
+    var d = new Date(2026, 10, 11), end = new Date(2026, 11, 25);
+    while (d <= end) {
+      var key = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      var n = DAYCOUNT[key] || 0;
+      var dot = document.createElement('i');
+      dot.className = 'dot' + (n ? ' on' : '') + (key === '12-05' ? ' max' : '');
+      dot.title = (d.getMonth() + 1) + '.' + d.getDate() + (n ? ' · ' + n + ' 条消息' : ' · 没来');
+      dot.setAttribute('aria-label', dot.title);
+      dotsEl.appendChild(dot);
+      d.setDate(d.getDate() + 1);
+    }
+  }
+
+  function setActive(s){
+    var idx = slides.indexOf(s);
+    if (idx === activeIdx) return;
+    activeIdx = idx;
+    slides.forEach(function(x){ x.classList.toggle('active', x === s); });
+    railBtns.forEach(function(b, i){ b.classList.toggle('on', i === idx); });
+    curEl.textContent = ('0' + (idx + 1)).slice(-2);
+    var light = s.classList.contains('bg-cream');
+    chrome.classList.toggle('light', light);
+    document.body.classList.toggle('light-active', light);
+    s.querySelectorAll('[data-count]').forEach(countUp);
+    if (history.replaceState) history.replaceState(null, '', '#' + s.id);
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) setActive(e.target);
+      });
+    }, {rootMargin: '-49% 0px -49% 0px', threshold: 0});
+    slides.forEach(function(s){ io.observe(s); });
+  } else {
+    window.addEventListener('scroll', function(){
+      var mid = window.scrollY + window.innerHeight / 2;
+      slides.forEach(function(s){ if (mid >= s.offsetTop && mid < s.offsetTop + s.offsetHeight) setActive(s); });
+    }, {passive: true});
+  }
+
+  // init: honour ?shot=N (screenshot helper) / #hash / top
+  setActive(slides[0]);
+  var shot = new URLSearchParams(location.search).get('shot');
+  if (shot) {
+    var si = parseInt(shot, 10);
+    if (si >= 1 && si <= slides.length) {
+      document.documentElement.style.scrollBehavior = 'auto';
+      document.documentElement.classList.add('anim-off');
+      slides[si - 1].scrollIntoView({behavior: 'instant'});
+      setActive(slides[si - 1]);
+    }
+  } else if (location.hash) {
+    var t = document.getElementById(location.hash.slice(1));
+    if (t) { document.documentElement.style.scrollBehavior = 'auto'; t.scrollIntoView({behavior: 'instant'}); setActive(t); document.documentElement.style.scrollBehavior = ''; }
+  }
+
+  // keyboard
+  window.addEventListener('keydown', function(e){
+    var k = e.key;
+    var tag = e.target && e.target.tagName;
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === ' ') {
+      if (tag && /INPUT|TEXTAREA|BUTTON/.test(tag)) return;
+      if (e.target && e.target.isContentEditable) return;
+      e.preventDefault(); go(activeIdx + 1);
+    } else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') {
+      e.preventDefault(); go(activeIdx - 1);
+    } else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+
+  // toast + clipboard
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+  function copyText(text, okMsg, failMsg){
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(okMsg); } catch (err) { showToast(failMsg); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function(){ showToast(okMsg); }, fallback);
+    } else { fallback(); }
+  }
+
+  var promptBtn = document.getElementById('copyPrompt');
+  promptBtn.addEventListener('click', function(){
+    var text = document.getElementById('promptText').innerText;
+    copyText(text, '提示词已复制，发给你的 agent 吧', '复制失败，长按上面的文字手动复制');
+  });
+
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var data = {
+      title: '网易云音乐 2026 年度听歌报告 · 阿姆斯壮 × Cola',
+      text: '45 天，41 首歌，608 句歌词。我的 2026 年度听歌报告（Cola 代班版）。',
+      url: location.href.split('#')[0]
+    };
+    if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+      navigator.share(data).catch(function(){ copyText(location.href.split('#')[0], '链接已复制', '复制失败，手动复制地址栏吧'); });
+    } else {
+      copyText(location.href.split('#')[0], '链接已复制', '复制失败，手动复制地址栏吧');
+    }
+  });
+  document.getElementById('topBtn').addEventListener('click', function(){ go(0); });
+})();
+</script>
+
+<script>
+/* ---- Local copy editor: only on file:// / localhost. Never shown on the deployed page. ---- */
+(function(){
+  'use strict';
+  var local = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (!local) return;
+
+  var KEY = 'ncm-2026-edits-v1';
+  var SEL = [
+    '.cover-kicker', '.cover-title', '.cover-sub', '.cover-foot',
+    '.kicker', 'h2.big', '.stat .n b', '.stat .n i', '.stat .l', '.ov-foot', '.small',
+    '.first-date', '.first-quote', '.first-excerpt', '.first-line', '.tag',
+    '.peak-tag', '.hours-note', '.hours-foot',
+    '.bigtime', '.night-quote', '.night-line',
+    '.singer-name', '.singer-count', '.singer-sub', '.singers .rk', '.singers .nm', '.singers .ct', '.singer-foot',
+    '.hook-title', '.hook-count', '.hook-line', '.chip', '.quote-line',
+    '.tl .no', '.tl .tt', '.tl .mt', '.tl-foot',
+    '.dots-axis span', '.dfact b', '.dfact span',
+    '.keyword', '.kw-list li',
+    '.persona-big', '.persona-line', '.traits li', '.persona-foot',
+    '.c-head b', '.c-head span', '.c-body p', '.c-foot span',
+    '.pt-title', '.pt-sub', '.pt-foot', '.prompt-box pre'
+  ].join(', ');
+
+  var editables = Array.prototype.slice.call(document.querySelectorAll(SEL));
+  var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+  var deck = document.getElementById('deck');
+  var editing = false, fileHandle = null, saveTimer = null, checkTimer = null;
+
+  var btn = document.createElement('button');
+  btn.id = 'editBtn'; btn.type = 'button'; btn.textContent = '编辑文案';
+  document.body.appendChild(btn);
+
+  var bar = document.createElement('div');
+  bar.id = 'editbar';
+  bar.innerHTML = '<span class="eb-status" id="ebStatus">编辑中 · 点文字直接改</span>' +
+    '<button type="button" data-act="save">保存到文件</button>' +
+    '<button type="button" data-act="download">下载 HTML</button>' +
+    '<button type="button" data-act="exit">完成</button>' +
+    '<button type="button" data-act="reset">还原</button>';
+  document.body.appendChild(bar);
+  var statusEl = bar.querySelector('#ebStatus');
+
+  function plain(t){ return (t || '').replace(/\s+/g, ' ').trim(); }
+  function setStatus(msg, warn){
+    statusEl.textContent = msg;
+    statusEl.classList.toggle('warn', !!warn);
+  }
+
+  // restore this browser's unsaved edits
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved && saved.txt && saved.txt.length === editables.length) {
+      editables.forEach(function(el, i){ el.innerHTML = saved.txt[i]; });
+      if (Array.isArray(saved.counts) && saved.counts.length === counters.length) {
+        counters.forEach(function(el, i){ el.dataset.count = saved.counts[i]; el.dataset.done = ''; });
+      }
+    }
+  } catch (err) {}
+
+  function persist(){
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        txt: editables.map(function(el){ return el.innerHTML; }),
+        counts: counters.map(function(el){ return el.dataset.count || '0'; })
+      }));
+    } catch (err) {}
+  }
+  function schedulePersist(){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(persist, 250);
+  }
+
+  function syncCounter(t){
+    if (!t || !t.closest) return;
+    var dc = t.closest('[data-count]');
+    if (dc) {
+      var num = parseInt((dc.textContent || '').replace(/[^\d]/g, ''), 10);
+      dc.dataset.count = isNaN(num) ? '0' : String(num);
+    }
+  }
+
+  deck.addEventListener('input', function(e){
+    if (!editing) return;
+    syncCounter(e.target);
+    schedulePersist();
+    scheduleCheck();
+  });
+
+  deck.addEventListener('paste', function(e){
+    if (!editing) return;
+    var t = e.target;
+    if (!t.isContentEditable) return;
+    e.preventDefault();
+    var text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, text);
+  });
+
+  function scheduleCheck(){
+    clearTimeout(checkTimer);
+    checkTimer = setTimeout(checkOverflow, 400);
+  }
+  function checkOverflow(){
+    if (!editing) return;
+    var vh = window.innerHeight, bad = [];
+    document.querySelectorAll('.slide').forEach(function(s){
+      if (s.getBoundingClientRect().height > vh + 2) bad.push(s.id);
+    });
+    if (bad.length) setStatus('有 ' + bad.length + ' 屏超过一屏高度了（#' + bad.join(' #') + '）', true);
+    else setStatus('编辑中 · 点文字直接改');
+  }
+
+  function setEditing(on){
+    editing = on;
+    document.body.classList.toggle('editing', on);
+    editables.forEach(function(el){
+      if (on) { el.setAttribute('contenteditable', 'true'); el.setAttribute('spellcheck', 'false'); }
+      else { el.removeAttribute('contenteditable'); el.removeAttribute('spellcheck'); }
+    });
+    if (!on && document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    btn.style.display = on ? 'none' : '';
+    bar.classList.toggle('show', on);
+    if (on) checkOverflow();
+  }
+
+  function buildHtml(){
+    var clone = document.documentElement.cloneNode(true);
+    clone.classList.remove('anim-off');
+    if (!clone.className) clone.removeAttribute('class');
+    // sync share metadata from the visible copy
+    var kicker = plain((document.querySelector('.cover-kicker') || {}).textContent || '');
+    var sub = plain((document.querySelector('.cover-sub') || {}).textContent || '');
+    var titleStr = '网易云音乐 2026 年度听歌报告 · ' + kicker;
+    var tEl = clone.querySelector('title'); if (tEl) tEl.textContent = titleStr;
+    var desc = sub + (sub ? '。' : '') + '非官方，Cola 代班制作。';
+    [['meta[name="description"]', desc], ['meta[property="og:title"]', titleStr], ['meta[property="og:description"]', desc]].forEach(function(pair){
+      var m = clone.querySelector(pair[0]); if (m) m.setAttribute('content', pair[1]);
+    });
+    // strip editor and runtime state so the saved file behaves like a fresh index.html
+    clone.querySelectorAll('[contenteditable]').forEach(function(e){ e.removeAttribute('contenteditable'); e.removeAttribute('spellcheck'); });
+    clone.querySelectorAll('[data-done]').forEach(function(e){ e.removeAttribute('data-done'); });
+    var rail = clone.querySelector('#rail'); if (rail) rail.innerHTML = '';
+    var hours = clone.querySelector('#hours'); if (hours) hours.innerHTML = '';
+    var dots = clone.querySelector('#dots'); if (dots) dots.innerHTML = '';
+    var cur = clone.querySelector('#cur'); if (cur) cur.textContent = '01';
+    var toast = clone.querySelector('#toast'); if (toast) { toast.textContent = ''; toast.classList.remove('show'); }
+    clone.querySelectorAll('.slide').forEach(function(s){ s.classList.remove('active'); });
+    var chrome = clone.querySelector('.chrome'); if (chrome) chrome.classList.remove('light');
+    var bodyEl = clone.querySelector('body'); if (bodyEl) bodyEl.className = '';
+    clone.removeAttribute('style');
+    clone.querySelectorAll('[data-count]').forEach(function(e){ e.textContent = '0'; });
+    ['#editBtn', '#editbar'].forEach(function(sel){ var n = clone.querySelector(sel); if (n) n.parentNode.removeChild(n); });
+    return '<!doctype html>\n' + clone.outerHTML;
+  }
+
+  function downloadHtml(html){
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'index.html';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  function saveToFile(){
+    var html = buildHtml();
+    if (window.showSaveFilePicker) {
+      var pick = fileHandle ? Promise.resolve(fileHandle) : window.showSaveFilePicker({
+        suggestedName: 'index.html',
+        types: [{ description: 'HTML', accept: { 'text/html': ['.html'] } }]
+      });
+      pick.then(function(handle){
+        fileHandle = handle;
+        return handle.createWritable().then(function(w){
+          return w.write(html).then(function(){ return w.close(); });
+        });
+      }).then(function(){
+        try { localStorage.removeItem(KEY); } catch (err) {}
+        setStatus('已写入文件 ✓');
+      }).catch(function(err){
+        if (err && err.name === 'AbortError') { setStatus('已取消保存'); return; }
+        downloadHtml(html);
+        setStatus('这个浏览器不能直接写文件，已下载 index.html，替换原文件即可', true);
+      });
+    } else {
+      downloadHtml(html);
+      setStatus('已下载 index.html，替换原文件即可', true);
+    }
+  }
+
+  btn.addEventListener('click', function(){ setEditing(true); });
+  bar.addEventListener('click', function(e){
+    var act = e.target && e.target.getAttribute && e.target.getAttribute('data-act');
+    if (!act) return;
+    if (act === 'exit') setEditing(false);
+    else if (act === 'save') saveToFile();
+    else if (act === 'download') { downloadHtml(buildHtml()); setStatus('已下载 index.html，替换原文件即可'); }
+    else if (act === 'reset') {
+      if (window.confirm('放弃这个浏览器里所有修改，恢复成文件里的版本？')) {
+        try { localStorage.removeItem(KEY); } catch (err) {}
+        location.reload();
+      }
+    }
+  });
+  window.addEventListener('resize', function(){ if (editing) scheduleCheck(); });
+
+  window.__ncmEditor = { build: buildHtml, setEditing: setEditing, editables: editables };
+})();
+</script>
+
+
+</body></html>
