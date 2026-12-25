@@ -26,7 +26,7 @@
         └── og.jpg
 ```
 
-手机上看：`single.html` 可以直接在浏览器里打开（例如用 htmlpreview：`https://htmlpreview.github.io/?https://github.com/caoyichen319/agent-anual-reprot/blob/main/netease-a/single.html`）。注意 iPhone「文件」或微信的 HTML 预览会禁用脚本，动画和翻页不会生效（内容仍可读）。
+手机分享请发送对应版本的 `single.html`，头像、插画和纸纹均已内嵌。预览器禁用脚本时，上下滑动可按页吸附，也可以点击页底链接。末页在提示词框内上下滑动，长按选择文字。部分宿主可能限制本地链接或复制。若需要动画或一键复制，请使用允许 JavaScript 的浏览器打开。不要把本机 file:// 路径发给别人。
 
 新增版本：在根目录建 `<slug>/`（例如 `netease-c/`、`spotify/`），放好 `index.html`、`single.html`、`assets/`，再到根 `index.html` 的卡片列表加一条。
 
@@ -34,7 +34,7 @@
 
 下载 `netease-b/single.html` 后双击，用支持 JavaScript 的桌面浏览器打开。第 11 屏可下载海报，第 12 屏可复制提示词。分享文件不含编辑入口，不读取浏览器草稿。
 
-B 版的 12 屏内容直接写在 HTML 中。预览器禁用脚本时可上下滚动阅读，末页直接显示完整提示词。要使用翻页按钮、下载 PNG 或一键复制，请用允许 JavaScript 的浏览器打开。
+B 版的 12 屏内容直接写在 HTML 中。预览器禁用脚本时可上下滚动阅读，末页直接显示完整提示词。要下载 PNG 或一键复制，请用允许 JavaScript 的浏览器打开。
 
 ## A 版本地编辑（仅本地可见）
 
